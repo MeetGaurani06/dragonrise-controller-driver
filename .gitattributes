@@ -1,0 +1,12 @@
+* text=auto
+
+# The driver's signature covers the exact bytes of these files. If Git changed their line endings,
+# Windows would refuse to install the driver.
+driver/signed/** -text
+*.inf -text
+
+*.ps1 text eol=crlf
+*.dll binary
+*.cat binary
+*.cer binary
+*.png binary

@@ -1,0 +1,15 @@
+Command bytes sent to the pad, and how each one felt (rated by hand, 2 seconds each).
+Tests 1-11 were followed by the FA FE "start" command. Test 12 was not.
+
+1  51-00-00-00-FF-00-00  Medium
+2  51-00-0A-00-FF-00-00  Medium
+3  51-00-0A-00-00-00-00  Nothing
+4  51-00-FF-00-FF-00-00  Strong
+5  51-00-0F-00-00-00-00  Nothing
+6  51-00-01-00-00-00-00  Nothing
+7  51-00-0F-00-0F-00-00  Nothing
+8  51-00-00-00-7F-00-00  Weak
+9  51-FF-00-00-00-00-00  Nothing
+10  51-00-00-FF-00-00-00  Nothing
+11  51-FF-FF-FF-FF-FF-FF  Nothing
+12  51-00-0A-00-FF-00-00  Nothing

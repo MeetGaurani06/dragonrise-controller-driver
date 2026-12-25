@@ -1,0 +1,56 @@
+; ucomxpad.inf: DragonRise USB gamepad (0079:0006) as a native Xbox type controller.
+; User-mode driver only. vhf.sys, WUDFRd.sys and xinputhid.sys all ship with Windows.
+[Version]
+Signature   = "$WINDOWS NT$"
+Class       = HIDClass
+ClassGuid   = {745a17a0-74d3-11d0-b6fe-00a0c90f57da}
+Provider    = %Mfg%
+CatalogFile = ucomxpad.cat
+DriverVer   = 12/24/2026,1.1.0.0
+PnpLockdown = 1
+
+[SourceDisksNames]
+1 = %Disk%
+[SourceDisksFiles]
+ucomxpad.dll = 1
+[DestinationDirs]
+Ucom.Copy = 13
+
+[Manufacturer]
+%Mfg% = Ucom, NTamd64.10.0...19041
+[Ucom.NTamd64.10.0...19041]
+%Dev% = UcomInst, USB\VID_0079&PID_0006
+
+[UcomInst.NT]
+CopyFiles = Ucom.Copy
+Include   = wudfrd.inf
+Needs     = WUDFRD.NT
+[Ucom.Copy]
+ucomxpad.dll
+
+[UcomInst.NT.HW]
+AddReg  = Ucom.HW
+Include = wudfrd.inf
+Needs   = WUDFRD.NT.HW
+[Ucom.HW]
+HKR,,"LowerFilters",0x00010000,"vhf"
+HKR,,VhfMode,0x00010001,1
+; System and admins: full. Signed-in user: enough for the settings window.
+HKR,,Security,,"D:P(A;;GA;;;SY)(A;;GA;;;BA)(A;;GRGW;;;IU)"
+
+[UcomInst.NT.Services]
+Include = wudfrd.inf
+Needs   = WUDFRD.NT.Services
+
+[UcomInst.NT.Wdf]
+UmdfDispatcher   = NativeUSB
+UmdfService      = ucomxpad, Ucom.Umdf
+UmdfServiceOrder = ucomxpad
+[Ucom.Umdf]
+UmdfLibraryVersion = 2.15.0
+ServiceBinary      = %13%\ucomxpad.dll
+
+[Strings]
+Mfg  = "DragonRise Controller Project"
+Disk = "DragonRise controller driver"
+Dev  = "DragonRise USB Gamepad (Xbox mode)"
